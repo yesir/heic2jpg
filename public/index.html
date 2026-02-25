@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIC转JPG工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ HEIC转JPG工具</h1>
+            <p class="subtitle">快速将HEIC/HEIF图片转换为JPG格式</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>拖放文件到这里</h2>
+                    <p>或点击选择文件</p>
+                    <input type="file" id="fileInput" accept=".heic,.heif" multiple>
+                    <button class="btn-select" onclick="document.getElementById('fileInput').click()">
+                        选择文件
+                    </button>
+                </div>
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+
+            <div class="actions">
+                <button class="btn-convert" id="convertBtn" disabled>
+                    <span class="btn-text">开始转换</span>
+                    <span class="btn-loader" style="display: none;">
+                        <span class="spinner"></span>
+                        转换中...
+                    </span>
+                </button>
+                <button class="btn-clear" id="clearBtn" style="display: none;">
+                    清空列表
+                </button>
+            </div>
+
+            <div class="results" id="results"></div>
+        </main>
+
+        <footer>
+            <p>支持格式: HEIC, HEIF | 最大文件大小: 50MB</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
